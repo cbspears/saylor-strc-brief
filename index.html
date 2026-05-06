@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saylor on Selling Bitcoin — Q1 2026 Brief</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #0a1628;
+    --ink-soft: #2c3e50;
+    --paper: #fdfcfa;
+    --rule: #e2dcd0;
+    --accent: #f7931a;
+    --accent-soft: #fef3e2;
+    --muted: #6b7785;
+    --quote-bg: #f7f4ee;
+    --good: #2d7a4f;
+    --bad: #b8423d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  article {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+  header.hero {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 16px;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  .dek {
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+    line-height: 1.5;
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 28px;
+    margin: 56px 0 16px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: 18px;
+    margin: 32px 0 8px;
+    color: var(--ink);
+  }
+  p { font-size: 17px; }
+  blockquote.pullquote {
+    margin: 28px 0;
+    padding: 24px 28px;
+    background: var(--quote-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 2px;
+    font-family: "Georgia", serif;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    font-style: italic;
+  }
+  blockquote.pullquote .attrib {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    font-style: normal;
+    color: var(--muted);
+    font-family: -apple-system, sans-serif;
+  }
+  blockquote.pullquote .attrib a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+  }
+  blockquote.secondary {
+    margin: 16px 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--rule);
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  blockquote.secondary .attrib {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-style: normal;
+    color: var(--muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.num { text-align: right; }
+  tr.total { background: var(--accent-soft); font-weight: 700; }
+  .chart-wrap {
+    margin: 24px 0 32px;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .chart-wrap h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .chart-wrap .caption {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 8px 0 16px;
+  }
+  .chart-canvas { position: relative; height: 320px; }
+  .chart-canvas.tall { height: 380px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .stat {
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .stat .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .stat .value {
+    font-family: "Georgia", serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat .sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+  .callout {
+    margin: 28px 0;
+    padding: 24px 28px;
+    background: var(--accent-soft);
+    border-radius: 4px;
+    border: 1px solid #f4d9a8;
+  }
+  .callout .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .callout .big {
+    font-family: "Georgia", serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  ol.takeaways {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: take;
+  }
+  ol.takeaways li {
+    counter-increment: take;
+    padding: 16px 0 16px 56px;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+  ol.takeaways li:last-child { border-bottom: none; }
+  ol.takeaways li::before {
+    content: counter(take);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 36px;
+    height: 36px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: Georgia, serif;
+    font-size: 16px;
+  }
+  ol.takeaways li strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+  }
+  ol.takeaways li p { margin: 0; font-size: 16px; color: var(--ink-soft); }
+  .sources {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    font-size: 14px;
+  }
+  .sources h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; border: none; margin-top: 0; }
+  .sources ol { padding-left: 20px; color: var(--muted); }
+  .sources ol li { margin-bottom: 6px; }
+  .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+  a { color: var(--ink); }
+  sup a {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 700;
+    padding: 0 2px;
+  }
+  .stack-row {
+    display: flex;
+    align-items: center;
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  .stack-label {
+    width: 220px;
+    flex-shrink: 0;
+    color: var(--ink-soft);
+  }
+  .stack-bar-wrap {
+    flex-grow: 1;
+    background: #f0eee8;
+    border-radius: 2px;
+    height: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stack-bar {
+    height: 100%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border-radius: 2px;
+  }
+  .stack-bar.s1 { background: #1a3a5c; }
+  .stack-bar.s2 { background: #2c5a8a; }
+  .stack-bar.s3 { background: var(--accent); color: var(--ink); }
+  .stack-bar.s4 { background: #d97a1c; }
+  .stack-bar.s5 { background: #b56212; }
+  .stack-bar.s6 { background: #8a4a0d; }
+  .seniority-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-style: italic;
+  }
+  @media (max-width: 600px) {
+    article { padding: 32px 20px 60px; }
+    h1 { font-size: 32px; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .stack-label { width: 130px; font-size: 12px; }
+    blockquote.pullquote { font-size: 18px; padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+<article>
+
+<header class="hero">
+  <p class="kicker">Strategy Q1 2026 Earnings · Research Brief</p>
+  <h1>Saylor on Selling Bitcoin: What He Actually Said, and the Math Behind It</h1>
+  <p class="dek">A line-by-line read of the Q1 call, the dividend obligation across the preferred stack, and where the thesis actually holds — or doesn't.</p>
+  <p class="meta">Brief prepared 2026-05-06 · Earnings call held 2026-05-05</p>
+</header>
+
+<section>
+  <h2>The quote that moved the market</h2>
+  <p>The headline came in response to <strong>Peter Christiansen of Citi</strong>, who asked whether Strategy was signaling more proactive use of its capital stack — including potential Bitcoin sales. Saylor's answer:</p>
+
+  <blockquote class="pullquote">
+    "Yes, we will probably sell some Bitcoin to fund a dividend just to inoculate the market, just to send the message that we did it."
+    <span class="attrib">— Michael Saylor, Strategy Q1 2026 earnings call, May 5, 2026 <sup><a href="#s1">[1]</a><a href="#s2">[2]</a></sup></span>
+  </blockquote>
+
+  <p>Two follow-on quotes that frame his actual intent — both underreported in the immediate news cycle:</p>
+
+  <blockquote class="secondary">
+    "If you are a short seller and your thesis is the company's got to sell equity in order to fund the dividends, I would like nothing better than to rip your wings off."
+    <span class="attrib">— Saylor, same call <sup><a href="#s2">[2]</a></sup></span>
+  </blockquote>
+
+  <blockquote class="secondary">
+    "We can fund the dividends with Bitcoin sales, and if STRC issuance is greater than that BTC breakeven number, not only will we fund the dividends forever, we will increase the amount of Bitcoin that we hold forever."
+    <span class="attrib">— Saylor, same call <sup><a href="#s2">[2]</a></sup></span>
+  </blockquote>
+
+  <p>Read carefully, this is not capitulation. It's a deliberate reframing: Bitcoin as a productive asset that throws off cash via the preferred stack, and a calculated signal aimed at shorts pricing in forced equity dilution.</p>
+</section>
+
+<section>
+  <h2>The dividend math</h2>
+  <p>Strategy now runs four classes of preferred stock. Each pays out in cash. Here's the annual obligation as of Q1 close:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Class</th>
+        <th class="num">Shares Out</th>
+        <th class="num">Stated Value</th>
+        <th class="num">Rate</th>
+        <th class="num">Annual Dividend</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>STRC</strong> (Stretch — variable)</td>
+        <td class="num">~85.0M</td>
+        <td class="num">$100</td>
+        <td class="num">11.5%</td>
+        <td class="num">~$978M</td>
+      </tr>
+      <tr>
+        <td><strong>STRD</strong> (Stride — junior, non-cum.)</td>
+        <td class="num">14.02M</td>
+        <td class="num">$100</td>
+        <td class="num">10.0%</td>
+        <td class="num">~$140M</td>
+      </tr>
+      <tr>
+        <td><strong>STRF</strong> (Strife — perpetual)</td>
+        <td class="num">12.84M</td>
+        <td class="num">$100</td>
+        <td class="num">10.0%</td>
+        <td class="num">~$128M</td>
+      </tr>
+      <tr>
+        <td><strong>STRK</strong> (Strike — convertible)</td>
+        <td class="num">14.02M</td>
+        <td class="num">$100</td>
+        <td class="num">8.0%</td>
+        <td class="num">~$112M</td>
+      </tr>
+      <tr class="total">
+        <td>Total preferred dividends</td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num">~$1.36B/yr</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; color: var(--muted); margin-top: -12px;">Add ~$8.2B of unsecured convertible notes (low-coupon). Aggregate annual cash obligation lands near <strong>$1.5B</strong>, matching the figure in news coverage. <sup><a href="#s3">[3]</a><a href="#s7">[7]</a><a href="#s8">[8]</a><a href="#s9">[9]</a></sup></p>
+
+  <div class="chart-wrap">
+    <h3>Annual Dividend Burden by Preferred Class</h3>
+    <p class="caption">STRC alone is ~72% of the total — and its rate resets monthly.</p>
+    <div class="chart-canvas"><canvas id="dividendChart"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <h2>The scale problem isn't a scale problem</h2>
+  <p>$1.5B/year sounds large until you put it next to what Strategy actually owns:</p>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="label">BTC Holdings</div>
+      <div class="value">818,334</div>
+      <div class="sub">3.9% of all Bitcoin · ~$65B at $80K BTC</div>
+    </div>
+    <div class="stat">
+      <div class="label">Cash Reserve (Feb 2026 set-aside)</div>
+      <div class="value">$2.25B</div>
+      <div class="sub">~18 months of dividend coverage</div>
+    </div>
+    <div class="stat">
+      <div class="label">Software Business Q1 Revenue</div>
+      <div class="value">$124M</div>
+      <div class="sub">Doesn't cover preferred dividends</div>
+    </div>
+    <div class="stat">
+      <div class="label">Q1 2026 Net Loss</div>
+      <div class="value">-$12.54B</div>
+      <div class="sub">Unrealized BTC mark-to-market</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <h3>BTC Holdings vs. Annual Cash Obligations</h3>
+    <p class="caption">Funding every preferred dividend from BTC sales would consume ~2.3% of the position annually.</p>
+    <div class="chart-canvas tall"><canvas id="scaleChart"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <h2>The capital stack — who gets paid first</h2>
+  <p>If anything ever does go wrong, claims are paid in strict order of seniority. STRC is large but sits middle-of-stack, behind the converts and STRF.</p>
+
+  <div class="chart-wrap">
+    <h3>Strategy Capital Stack — Notional Outstanding</h3>
+    <p class="caption">From most senior (top) to most junior. STRC dominates by size; STRF dominates by seniority among preferreds.</p>
+    <div class="stack-row">
+      <span class="stack-label">Convertible Notes</span>
+      <div class="stack-bar-wrap"><div class="stack-bar s1" style="width: 96%">$8.2B</div></div>
+    </div>
+    <div class="stack-row">
+      <span class="stack-label">STRF (10% senior)</span>
+      <div class="stack-bar-wrap"><div class="stack-bar s2" style="width: 15%">$1.28B</div></div>
+    </div>
+    <div class="stack-row">
+      <span class="stack-label">STRC (11.5% variable)</span>
+      <div class="stack-bar-wrap"><div class="stack-bar s3" style="width: 100%">$8.5B</div></div>
+    </div>
+    <div class="stack-row">
+      <span class="stack-label">STRK (8% convertible)</span>
+      <div class="stack-bar-wrap"><div class="stack-bar s4" style="width: 16%">$1.40B</div></div>
+    </div>
+    <div class="stack-row">
+      <span class="stack-label">STRD (10% junior)</span>
+      <div class="stack-bar-wrap"><div class="stack-bar s5" style="width: 16%">$1.40B</div></div>
+    </div>
+    <div class="stack-row">
+      <span class="stack-label">MSTR Common</span>
+      <div class="stack-bar-wrap"><div class="stack-bar s6" style="width: 100%">~$62B mkt cap</div></div>
+    </div>
+    <p class="seniority-note">Bars scaled to widest item. Source: STRF, STRD, STRK preferred stock pages; STRC notional from Q1 2026 call disclosure. <sup><a href="#s4">[4]</a><a href="#s5">[5]</a><a href="#s6">[6]</a></sup></p>
+  </div>
+</section>
+
+<section>
+  <h2>The number nobody else is reporting</h2>
+  <p>Buried in the call was the actual breakeven that determines whether the model self-funds forever or eats itself:</p>
+
+  <div class="callout">
+    <div class="label">BTC Breakeven Threshold</div>
+    <div class="big">~2.3% / year</div>
+    <p style="margin: 0; font-size: 16px;">Saylor stated that Bitcoin needs to appreciate roughly <strong>2.27–2.3% annually</strong> for Strategy to fund every preferred dividend in perpetuity from BTC sales alone — without dilutive equity issuance. <sup><a href="#s2">[2]</a></sup></p>
+  </div>
+
+  <p>That's the crux of the whole structure. If BTC compounds above 2.3%/year, the preferred dividends are accretive — Strategy can keep stacking sats while paying yield. If BTC sustains a multi-year drawdown below that threshold, sales compound and dilution accelerates.</p>
+  <p>For context: BTC's compound annual return since 2014 is north of 60%. The threshold is a low bar historically — but the call introduced it explicitly because shorts are pricing the tail.</p>
+</section>
+
+<section>
+  <h2>The reasonable take</h2>
+  <ol class="takeaways">
+    <li>
+      <strong>They are not in distress.</strong>
+      <p>$1.5B in annual obligations against ~$65B in BTC is a 2.3%-of-position drag. The $12.54B Q1 net loss is unrealized accounting, not cash burn.</p>
+    </li>
+    <li>
+      <strong>The "never sell" framing was always rhetorical.</strong>
+      <p>Every preferred prospectus — STRK, STRF, STRD, STRC — explicitly contemplates BTC sales as a payment source. Saylor is now matching the rhetoric to the filings he already signed.</p>
+    </li>
+    <li>
+      <strong>"Inoculate" is the real story.</strong>
+      <p>Token sales are a defensive move against a specific short thesis (forced equity dilution). He's deliberately taking that bear case off the table — which is a sign of confidence, not weakness.</p>
+    </li>
+    <li>
+      <strong>The thesis genuinely changes shape.</strong>
+      <p>BTC moves from "treasury reserve asset" to "productive asset financed at a credit-spread cost." The right question for readers: is the 11.5% STRC dividend lower than long-run BTC growth? If yes, the structure is accretive. If no, it isn't.</p>
+    </li>
+    <li>
+      <strong>Where it could actually break.</strong>
+      <p>Three simultaneous failures: (a) MSTR sustained below mNAV 1.0, (b) BTC in a multi-year drawdown, and (c) preferred markets closed to new issuance. Today only (a) is partially happening; STRC is liquid and trading near par.</p>
+    </li>
+    <li>
+      <strong>Watch the second-order effects.</strong>
+      <p>Smaller corporate BTC treasuries (Metaplanet, Semler, Genius Group) have weaker cost-of-capital and less diversification. Strategy selling — even token amounts — sets a precedent that breaks "diamond hands forever" for the cohort.</p>
+    </li>
+  </ol>
+</section>
+
+<div class="sources" id="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li id="s1"><a href="https://www.fool.com/earnings/call-transcripts/2026/05/05/strategy-mstr-q1-2026-earnings-transcript/" target="_blank">Strategy (MSTR) Q1 2026 Earnings Transcript — The Motley Fool, May 5, 2026</a></li>
+    <li id="s2"><a href="https://www.insidermonkey.com/blog/strategy-inc-nasdaqmstr-q1-2026-earnings-call-transcript-1754900/" target="_blank">Strategy Inc (NASDAQ:MSTR) Q1 2026 Earnings Call Transcript — Insider Monkey</a></li>
+    <li id="s3"><a href="https://www.theblock.co/post/400145/strategy-sell-bitcoin-michael-saylor" target="_blank">Strategy likely to sell bitcoin to cover STRC dividends — The Block</a></li>
+    <li id="s4"><a href="https://www.preferredstockchannel.com/symbol/strf/" target="_blank">STRF — 10.00% Series A Perpetual Strife Preferred Stock — Preferred Stock Channel</a></li>
+    <li id="s5"><a href="https://www.preferredstockchannel.com/symbol/strd/" target="_blank">STRD — 10.00% Series A Perpetual Stride Preferred Stock — Preferred Stock Channel</a></li>
+    <li id="s6"><a href="https://bitcoinquant.co/preferred-equity" target="_blank">STRC Tracker — Bitcoin Preferred Equity Dashboard</a></li>
+    <li id="s7"><a href="https://www.coindesk.com/business/2026/05/05/michael-saylor-s-strategy-signals-potential-bitcoin-sale-to-fund-dividends-obligations" target="_blank">Strategy weighs selling bitcoin to fund dividends amid Q1 net loss — CoinDesk</a></li>
+    <li id="s8"><a href="https://www.crowdfundinsider.com/2026/05/277515-strategy-signals-potential-bitcoin-sales-to-service-strc-dividends-after-posting-record-12-54-billion-q1-loss/" target="_blank">Strategy Signals Potential Bitcoin Sales To Service STRC Dividends — Crowdfund Insider</a></li>
+    <li id="s9"><a href="https://www.cnbc.com/2026/05/05/strategy-breaks-from-never-sell-bitcoin-approach.html" target="_blank">Bitcoin treasury firm Strategy breaks from 'never sell' approach — CNBC</a></li>
+    <li><a href="https://www.coindesk.com/markets/2026/05/01/strategy-keeps-strc-dividend-at-11-5-as-stock-logs-first-monthly-gain-in-nine" target="_blank">Strategy keeps STRC payout unchanged for May — CoinDesk</a></li>
+  </ol>
+</div>
+
+</article>
+
+<script>
+  Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+  Chart.defaults.color = '#2c3e50';
+
+  const dividendCtx = document.getElementById('dividendChart');
+  new Chart(dividendCtx, {
+    type: 'doughnut',
+    data: {
+      labels: [
+        'STRC (Stretch) — $978M',
+        'STRD (Stride) — $140M',
+        'STRF (Strife) — $128M',
+        'STRK (Strike) — $112M'
+      ],
+      datasets: [{
+        data: [978, 140, 128, 112],
+        backgroundColor: ['#f7931a', '#1a3a5c', '#2c5a8a', '#5d8aaa'],
+        borderColor: '#fdfcfa',
+        borderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '58%',
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            font: { size: 13 },
+            padding: 12,
+            boxWidth: 14
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` $${ctx.parsed}M annual (${(ctx.parsed / 13.58).toFixed(1)}%)`
+          }
+        }
+      }
+    }
+  });
+
+  const scaleCtx = document.getElementById('scaleChart');
+  new Chart(scaleCtx, {
+    type: 'bar',
+    data: {
+      labels: ['BTC Holdings\n(818,334 BTC @ $80K)', 'Cash Reserve\n(Feb 2026 set-aside)', 'Annual Preferred\nDividend Obligation', 'Q1 Software\nRevenue'],
+      datasets: [{
+        label: 'Value ($B)',
+        data: [65.0, 2.25, 1.5, 0.124],
+        backgroundColor: ['#f7931a', '#2d7a4f', '#b8423d', '#6b7785'],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          type: 'logarithmic',
+          title: { display: true, text: 'USD billions (log scale)', font: { size: 12 } },
+          ticks: {
+            callback: (v) => '$' + v + 'B'
+          }
+        },
+        y: {
+          ticks: { font: { size: 12 } }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` $${ctx.parsed.x}B`
+          }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>
