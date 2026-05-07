@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saylor on Selling Bitcoin — Q1 2026 Brief</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 <style>
   :root {
     --ink: #0a1628;
@@ -116,6 +117,36 @@
     font-size: 12px;
     font-style: normal;
     color: var(--muted);
+  }
+  .tweet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 32px 0;
+    align-items: start;
+  }
+  .tweet-col { min-width: 0; }
+  .tweet-col .tweet-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .tweet-col.then .tweet-label {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tweet-col.now .tweet-label {
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .tweet-col blockquote.twitter-tweet { margin: 0 !important; }
+  @media (max-width: 600px) {
+    .tweet-grid { grid-template-columns: 1fr; }
   }
   table {
     width: 100%;
@@ -349,6 +380,27 @@
   </blockquote>
 
   <p>Read carefully, this is not capitulation. It's a deliberate reframing: Bitcoin as a productive asset that throws off cash via the preferred stack, and a calculated signal aimed at shorts pricing in forced equity dilution.</p>
+</section>
+
+<section>
+  <h2>In his own words: then vs. now</h2>
+  <p>The shift didn't happen in a vacuum. Compare what Saylor said in early 2025 — the height of the "never sell" era — with the post that ran alongside Tuesday's earnings call:</p>
+
+  <div class="tweet-grid">
+    <div class="tweet-col then">
+      <span class="tweet-label">Then · Feb 2025</span>
+      <blockquote class="twitter-tweet" data-conversation="none" data-dnt="true">
+        <a href="https://twitter.com/saylor/status/1886046076316041641">Loading tweet from @saylor (Feb 2025)…</a>
+      </blockquote>
+    </div>
+    <div class="tweet-col now">
+      <span class="tweet-label">Now · May 2026</span>
+      <blockquote class="twitter-tweet" data-conversation="none" data-dnt="true">
+        <a href="https://twitter.com/saylor/status/2052394763001761817">Loading tweet from @saylor (May 2026)…</a>
+      </blockquote>
+    </div>
+  </div>
+  <p style="font-size: 14px; color: var(--muted);">Tweets embedded live from <a href="https://twitter.com/saylor" target="_blank">@saylor</a>. The Feb 2025 post was part of the "never sell" rhetorical era; the May 2026 post followed Strategy's Q1 2026 earnings call and the new BTC-sale guidance.</p>
 </section>
 
 <section>
